@@ -1,0 +1,10 @@
+
+
+meshr
+    mesh
+rigi
+    mesh   
+
+rigi changes entitiy transform with cm -> position
+
+meshr has same mesh has rigi
