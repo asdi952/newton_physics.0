@@ -206,7 +206,6 @@ class PhysicSystem:
             rbody.angvelocity += rbody.angacceleration * dtime
             rbody.angposition += rbody.angvelocity * dtime
 
-            # rbody.entity.local_tmat = rbody.get_local_tmat()
 
         tmats = [r.get_local_tmat() for r in  rbs]
         wrects = [r.local_mesh.get_rect().transform_mat3(tmats[i]) for i,r in enumerate(rbs)]
@@ -244,10 +243,12 @@ class PhysicSystem:
             tmats[i1] = r1.get_local_tmat()
             wrects[i0] = rbs[i0].local_mesh.get_rect().transform_mat3(tmats[i0])
             wrects[i1] = rbs[i1].local_mesh.get_rect().transform_mat3(tmats[i1]) #for render 
-            resolve_collision(r0, r1, result.normal, contact, cms[ii0], cms[ii1], 1.2)
+            resolve_collision(r0, r1, result.normal, contact, cms[ii0], cms[ii1], 1.1)
 
         #update the global tmats with this local
         for i,r in enumerate(rbs):
             self.engine.store.tmats[r.entity.storeid] =  tmats[i]
             self.engine.store.wrects[r.entity.storeid] =  wrects[i]
+
+
 
